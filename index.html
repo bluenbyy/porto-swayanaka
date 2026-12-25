@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Portfolio IT Systems — Nabilah Putri Atsaruddin</title>
+  <title>Portfolio — Nabilah Putri Atsaruddin</title>
   <style>
     :root {
       --bg: #0f172a;
@@ -16,6 +16,7 @@
       --border: #334155;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    html { scroll-behavior: smooth; }
     body { background: var(--bg); color: var(--text); line-height: 1.6; padding: 2rem 1rem; }
     .wrap { max-width: 920px; margin: 0 auto; display: grid; gap: 1.5rem; }
     header, section { background: var(--card); padding: 1.6rem; border-radius: 16px; border: 1px solid var(--border); }
@@ -29,7 +30,19 @@
     .tags { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-top: 0.75rem; }
     .tag { font-size: 0.8rem; background: #1e293b; border: 1px solid var(--border); padding: 0.2rem 0.6rem; border-radius: 8px; color: #e2e8f0; }
     ul { padding-left: 1.2rem; margin-top: 0.5rem; display: grid; gap: 0.35rem; }
-    .cta { display: inline-block; margin-top: 1rem; background: var(--accent); color: #052e16; font-weight: 700; padding: 0.55rem 1.1rem; border-radius: 10px; text-decoration: none; font-size: 0.9rem; }
+    .cta { display: inline-block; margin-top: 1rem; background: var(--accent); color: #052e16; font-weight: 700; padding: 0.55rem 1.1rem; border-radius: 10px; text-decoration: none; font-size: 0.9rem; border: none; cursor: pointer; }
+    form { display: grid; gap: 0.85rem; margin-top: 0.75rem; }
+    input, textarea {
+      width: 100%;
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.75rem 0.9rem;
+      font-size: 0.95rem;
+    }
+    input:focus, textarea:focus { outline: 2px solid var(--accent); border-color: var(--accent); }
+    .form-status { font-size: 0.9rem; color: var(--accent); min-height: 1.2rem; }
     footer { text-align: center; color: var(--muted); font-size: 0.85rem; padding: 0.5rem; }
   </style>
 </head>
@@ -38,11 +51,10 @@
     <header>
       <span class="badge">Mahasiswa Sistem Informasi · Semester 3 → 4</span>
       <h1>Nabilah Putri Atsaruddin</h1>
-      <p class="muted">Kandidat <strong>IT Systems</strong> (Web Developer · System Administrator · IT &amp; Data Automation) — Swayanaka Surabaya</p>
-      <p style="margin-top: 0.8rem;">
-       Mahasiswa Sistem Informasi yang aktif di kepanitiaan dan memiliki pengalaman dasar membuat web operasional, mengatur struktur data sederhana, serta bekerja sama dalam tim.
+      <p style="margin-top: 0.5rem;">
+        Mahasiswa Sistem Informasi yang aktif di kepanitiaan dan memiliki pengalaman dasar membuat web operasional, mengatur struktur data sederhana, serta bekerja sama dalam tim.
       </p>
-      <a class="cta" href="mailto:nabilah.putri.at@gmail.com">Hubungi Saya</a>
+      <a class="cta" href="#kontak">Hubungi Saya</a>
     </header>
 
     <section>
@@ -140,9 +152,52 @@
       </div>
     </section>
 
+    <section id="kontak">
+      <h2>Contact Person</h2>
+      <p class="muted">
+        Kirim pesan langsung ke <strong>nabilah.putri.at@gmail.com</strong>. (Pertama kali submit, cek inbox/spam email untuk aktivasi FormSubmit.)
+      </p>
+      <form id="contactForm" action="https://formsubmit.co/nabilah.putri.at@gmail.com" method="POST">
+        <input type="hidden" name="_subject" value="Pesan Baru dari Portfolio Web" />
+        <input type="hidden" name="_captcha" value="false" />
+        <input type="text" name="nama" placeholder="Nama kamu" required />
+        <input type="email" name="email" placeholder="Email kamu" required />
+        <textarea name="pesan" rows="4" placeholder="Tulis pesan..." required></textarea>
+        <button type="submit" class="cta" style="margin-top: 0;">Kirim Pesan</button>
+        <div id="formStatus" class="form-status" aria-live="polite"></div>
+      </form>
+    </section>
+
     <footer>
       Nabilah Putri Atsaruddin · nabilah.putri.at@gmail.com
     </footer>
   </div>
+
+  <script>
+    const form = document.getElementById("contactForm");
+    const statusEl = document.getElementById("formStatus");
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      statusEl.textContent = "Mengirim...";
+
+      try {
+        const res = await fetch(form.action, {
+          method: "POST",
+          body: new FormData(form),
+          headers: { Accept: "application/json" }
+        });
+
+        if (res.ok) {
+          statusEl.textContent = "Pesan terkirim.";
+          form.reset();
+        } else {
+          statusEl.textContent = "Gagal mengirim lewat form. Coba kirim manual ke nabilah.putri.at@gmail.com.";
+        }
+      } catch {
+        statusEl.textContent = "Kendala jaringan. Coba lagi nanti.";
+      }
+    });
+  </script>
 </body>
 </html>
