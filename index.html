@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio IT Systems — Nabilah Putri Atsaruddin</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --surface: #0b1220;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #10b981;
+      --accent-soft: rgba(16, 185, 129, 0.14);
+      --border: #334155;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.6; padding: 2rem 1rem; }
+    .wrap { max-width: 920px; margin: 0 auto; display: grid; gap: 1.5rem; }
+    header, section { background: var(--card); padding: 1.6rem; border-radius: 16px; border: 1px solid var(--border); }
+    .badge { display: inline-block; background: var(--accent-soft); color: var(--accent); padding: 0.25rem 0.75rem; border-radius: 999px; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.75rem; }
+    h1 { font-size: 1.9rem; margin-bottom: 0.3rem; }
+    h2 { font-size: 1.2rem; margin-bottom: 1rem; color: var(--accent); }
+    h3 { font-size: 1.05rem; margin-bottom: 0.25rem; }
+    .muted { color: var(--muted); font-size: 0.95rem; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; }
+    .item { background: var(--surface); padding: 1.1rem; border-radius: 12px; border: 1px solid var(--border); }
+    .tags { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-top: 0.75rem; }
+    .tag { font-size: 0.8rem; background: #1e293b; border: 1px solid var(--border); padding: 0.2rem 0.6rem; border-radius: 8px; color: #e2e8f0; }
+    ul { padding-left: 1.2rem; margin-top: 0.5rem; display: grid; gap: 0.35rem; }
+    .cta { display: inline-block; margin-top: 1rem; background: var(--accent); color: #052e16; font-weight: 700; padding: 0.55rem 1.1rem; border-radius: 10px; text-decoration: none; font-size: 0.9rem; }
+    footer { text-align: center; color: var(--muted); font-size: 0.85rem; padding: 0.5rem; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <span class="badge">Mahasiswa Sistem Informasi · Semester 3 → 4</span>
+      <h1>Nabilah Putri Atsaruddin</h1>
+      <p class="muted">Kandidat <strong>IT Systems</strong> (Web Developer · System Administrator · IT &amp; Data Automation) — Swayanaka Surabaya</p>
+      <p style="margin-top: 0.8rem;">
+       Mahasiswa Sistem Informasi yang aktif di kepanitiaan dan memiliki pengalaman dasar membuat web operasional, mengatur struktur data sederhana, serta bekerja sama dalam tim.
+      </p>
+      <a class="cta" href="mailto:nabilah.putri.at@gmail.com">Hubungi Saya</a>
+    </header>
+
+    <section>
+      <h2>Featured Project</h2>
+      <div class="item">
+        <h3>Sistem Web Operasional Internal Kost-Kostan</h3>
+        <p class="muted">Final Project · Perancangan Sistem, Pengembangan Web &amp; Pengujian Lokal</p>
+        <ul>
+          <li><strong>Manajemen Akses (RBAC):</strong> Mengimplementasikan autentikasi &amp; perbedaan hak akses antara <em>Pemilik Kost</em> dan <em>Penghuni</em>.</li>
+          <li><strong>Pelaporan &amp; Data:</strong> Menyediakan fitur rekap tagihan berkala dan <em>export data</em> untuk mempermudah administrasi pengelola.</li>
+          <li><strong>Database &amp; Dokumentasi:</strong> Merancang struktur relasi data (ERD) serta mengelola basis data operasional.</li>
+          <li><strong>Pengembangan &amp; Pengujian Lokal:</strong> Mengembangkan, mengonfigurasi basis data, dan menguji seluruh alur aplikasi di <em>local environment</em> hingga siap diserahkan dalam bentuk paket proyek.</li>
+        </ul>
+        <div class="tags">
+          <span class="tag">Web Development</span>
+          <span class="tag">Database &amp; ERD</span>
+          <span class="tag">Auth &amp; Role Access</span>
+          <span class="tag">Export Data</span>
+          <span class="tag">Local Testing</span>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Pengalaman Operasional &amp; Organisasi</h2>
+      <div class="grid">
+        <div class="item">
+          <h3>Google Drive &amp; Google Form</h3>
+          <p class="muted">Kebutuhan Kuliah</p>
+          <ul>
+            <li>Merapikan folder Google Drive untuk keperluan bersama teman sekelas.</li>
+            <li>Membuat Google Form untuk pengumpulan data survei tugas.</li>
+          </ul>
+        </div>
+        <div class="item">
+          <h3>Equipment — Swayanaka Surabaya 2026</h3>
+          <p class="muted">Komunitas &amp; Organisasi</p>
+          <ul>
+            <li>Membantu kesiapan perlengkapan dan operasional kegiatan komunitas.</li>
+          </ul>
+        </div>
+        <div class="item">
+          <h3>Perkab — Warriors Action Nusantara 2026</h3>
+          <p class="muted">Komunitas &amp; Organisasi</p>
+          <ul>
+            <li>Mengelola kebutuhan perlengkapan/logistik kegiatan.</li>
+          </ul>
+        </div>
+        <div class="item">
+          <h3>Fundraising (Danusan) — Siceria</h3>
+          <p class="muted">Kepanitiaan · Kunjungan Panti Asuhan</p>
+          <ul>
+            <li>Membantu penggalangan dana dan koordinasi danusan untuk kegiatan sosial.</li>
+          </ul>
+        </div>
+        <div class="item">
+          <h3>Humas — Open Talk</h3>
+          <p class="muted">Kepanitiaan · Aspirasi Mahasiswa FIK</p>
+          <ul>
+            <li>Mendukung komunikasi dan penyampaian informasi kegiatan aspirasi mahasiswa.</li>
+          </ul>
+        </div>
+        <div class="item">
+          <h3>Humas — Fasilkom Zuma</h3>
+          <p class="muted">Kepanitiaan · Abdi Desa FIK</p>
+          <ul>
+            <li>Terlibat dalam kegiatan pengabdian masyarakat Fakultas Ilmu Komputer.</li>
+          </ul>
+        </div>
+        <div class="item">
+          <h3>Perkab — Sound Rise</h3>
+          <p class="muted">Kepanitiaan · Lomba Musik UKM Musik UPNVJT</p>
+          <ul>
+            <li>Membantu persiapan perlengkapan teknis/logistik acara lomba musik.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Sertifikasi &amp; Pelatihan</h2>
+      <div class="grid">
+        <div class="item">
+          <h3>Pemrograman Web</h3>
+          <p class="muted">Dasar pengembangan antarmuka dan fungsionalitas situs web.</p>
+        </div>
+        <div class="item">
+          <h3>Cybersecurity</h3>
+          <p class="muted">Pemahaman keamanan dasar untuk menjaga aset dan akun digital organisasi.</p>
+        </div>
+        <div class="item">
+          <h3>Machine Learning</h3>
+          <p class="muted">Pengenalan pengolahan data dan pemodelan dasar.</p>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      Nabilah Putri Atsaruddin · nabilah.putri.at@gmail.com
+    </footer>
+  </div>
+</body>
+</html>
